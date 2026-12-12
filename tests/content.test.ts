@@ -73,7 +73,7 @@ describe("v2 data: flows, classes, packages, quests, skills", () => {
     for (const p of resume.packages) { expect(p.install).toMatch(/^npm i /); expect(p.href).toMatch(/^https:\/\/www\.npmjs\.com\/package\//); if (p.weeklyDownloads !== undefined) expect(p.checkedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/); }
   });
   it("skills cite roles or projects that exist", () => {
-    const ids = new Set([...resume.roles.map((r) => r.id), ...resume.projects.map((p) => p.id), ...resume.games.map((g) => g.id)]);
+    const ids = new Set([...resume.roles.map((r) => r.id), ...resume.projects.map((p) => p.id), ...resume.games.map((g) => g.id), ...resume.sideQuests.map((q) => q.id)]);
     for (const g of resume.skills) for (const s of g.items) for (const u of s.usedAt) expect(ids.has(u), `${s.name} → ${u}`).toBe(true);
     expect(resume.skills.flatMap((g) => g.items).length).toBeGreaterThanOrEqual(60);
   });

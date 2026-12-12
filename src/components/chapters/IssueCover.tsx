@@ -8,6 +8,14 @@ function Glyph({ kind }: { kind: Project["glyph"] }) {
   const line = { fill: "none", stroke: "var(--color-ink)", strokeWidth: 6, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
   const solid = { fill: "var(--color-ink)", stroke: "var(--color-ink)", strokeWidth: 6, strokeLinejoin: "round" as const };
   switch (kind) {
+    case "seal":
+      return (<>
+        <rect x="28" y="76" width="144" height="100" rx="6" {...ink} />
+        <rect x="20" y="54" width="160" height="26" rx="4" {...ink} />
+        <path d="M100 54 V176" {...line} />
+        <circle cx="100" cy="116" r="32" {...solid} />
+        <path d="M84 116 l11 11 l22 -24" fill="none" stroke="var(--color-paper)" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
+      </>);
     case "cairn":
       return (<>
         <rect x="28" y="150" width="144" height="34" rx="17" {...ink} />

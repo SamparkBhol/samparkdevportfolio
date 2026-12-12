@@ -25,7 +25,7 @@ export function ResumeDoc({ compact = false }: { compact?: boolean }) {
         {roles.map((r) => (
           <div key={r.id} className="rd-role">
             <h3>{r.org}{r.orgNote ? ` (${r.orgNote})` : ""} — {r.title}</h3>
-            <p className="rd-meta">{r.period} · {r.location}{r.current ? " · current" : ""}</p>
+            <p className="rd-meta">{[r.period, r.location, r.current ? "current" : ""].filter(Boolean).join(" · ")}{r.link ? <>{r.period || r.location || r.current ? " · " : ""}<a href={r.link.href} target="_blank" rel="noopener">{r.link.label}</a></> : null}</p>
             <ul>{r.panels.map((p) => <li key={p.id}>{p.text}</li>)}</ul>
             {!compact ? <p className="rd-stack">Stack: {r.stack.join(", ")}</p> : null}
           </div>
@@ -75,7 +75,7 @@ export function ResumeDoc({ compact = false }: { compact?: boolean }) {
 
       <section>
         <h2>Skills</h2>
-        <ul>{skills.map((s) => <li key={s.group}><strong>{s.group}:</strong> {s.items.join(", ")}</li>)}</ul>
+        <ul>{skills.map((s) => <li key={s.group}><strong>{s.group}:</strong> {s.items.map((i) => i.name).join(", ")}</li>)}</ul>
       </section>
 
       <section>

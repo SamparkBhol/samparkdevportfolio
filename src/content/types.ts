@@ -10,7 +10,8 @@ export type FlowGlyph =
   | "plan" | "draft" | "validate" | "dedupe"
   | "circuit" | "embedding" | "rabbit" | "optimizer"
   | "documents" | "chunks" | "vectordb" | "llm" | "answer"
-  | "records" | "etl" | "forest" | "alerts" | "dashboard";
+  | "records" | "etl" | "forest" | "alerts" | "dashboard"
+  | "approvers" | "vault" | "signing" | "uplink" | "satellite" | "rotation";
 
 export interface FlowNode {
   id: string;
@@ -76,6 +77,8 @@ export interface SideQuest {
   period: string;
   summary: string;
   rewards: string[];
+  /** Optional link per reward, in the same order as `rewards`. */
+  links?: string[];
   status: "complete" | "ongoing";
 }
 
@@ -133,8 +136,10 @@ export interface Role {
   org: string;
   orgNote?: string;
   title: string;
-  period: string;
-  location: string;
+  period?: string;
+  location?: string;
+  /** Printed beside the org note on the title strip. */
+  link?: Link;
   current?: boolean;
   /** Screentone density: 0 current, 10 last year, 25 earlier. */
   tone: 0 | 10 | 25;
@@ -160,7 +165,7 @@ export interface Project {
   links: { live?: string; code: string; npm?: string };
   featured: boolean;
   accent: string;
-  glyph: "cairn" | "terminal" | "browser" | "quark" | "shield" | "plumb" | "chart" | "veil" | "graph";
+  glyph: "seal" | "cairn" | "terminal" | "browser" | "quark" | "shield" | "plumb" | "chart" | "veil" | "graph";
 }
 
 export interface Game {

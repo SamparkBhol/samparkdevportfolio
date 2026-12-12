@@ -65,6 +65,7 @@ const LOOT: Record<string, Loot[]> = {
   ieee: ["trophy", "scroll", "gear"],
   aee: ["people", "spark", "scroll"],
   "quark-oss": ["trophy", "spark", "gear", "gear"],
+  "oss-prs": ["gear", "gear", "trophy", "trophy", "gear", "gear", "gear"],
 };
 const lootFor = (id: string, i: number): Loot => LOOT[id]?.[i] ?? "trophy";
 
@@ -88,7 +89,7 @@ function QuestSheet({ q, k, n, stamped }: { q: SideQuest; k: number; n: number; 
       <p className="mono-label ql-on-rule ql-rewards-h">Rewards</p>
       <ul className="ql-rewards">
         {q.rewards.map((r, i) => (
-          <li key={r}><LootIcon kind={lootFor(q.id, i)} /><span>{r}</span></li>
+          <li key={r}><LootIcon kind={lootFor(q.id, i)} /><span>{q.links?.[i] ? <a href={q.links[i]} target="_blank" rel="noopener">{r}</a> : r}</span></li>
         ))}
       </ul>
     </div>

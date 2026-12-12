@@ -12,7 +12,7 @@ import "@/styles/campaign.css";
 
 /* ============================================================================
    02 / CAMPAIGN · 仕事 shigoto · Experience. ONE stage at a time over the
-   sunset road. A STAGE SELECT row names the five roles (resume.roles order,
+   sunset road. A STAGE SELECT row names the roles (resume.roles order,
    newest first); the picked one is built below it: title strip, flow strip,
    spread. Switching stages swaps the content under a short ink wipe and
    remounts the strip, so every stage starts with an empty log. Character
@@ -114,12 +114,12 @@ export function Campaign() {
           <h2 className="chapter-title">Campaign</h2>
           <Kanji en={CHAPTER.en} jp={CHAPTER.jp} romaji={CHAPTER.romaji} />
         </div>
-        <p className="camp-intro ink-in">Five stages, one at a time, newest first. Each is a system I worked in: pick it, send something through, read what happens.</p>
+        <p className="camp-intro ink-in">Six stages, one at a time, newest first. Each is a system I worked in: pick it, send something through, read what happens.</p>
 
         <nav className="camp-select paper ink-border hard-shadow-sm ink-in" aria-label="Stage select · experience">
           <span className="camp-select-label mono-label">Stage select<span className="camp-select-plain">· roles, newest first</span><span className="camp-select-keys"><span aria-hidden="true">← →</span> keys · click a stage</span></span>
           <button type="button" className="camp-step camp-step-prev" onClick={() => step(-1)} aria-label="Previous stage"><span aria-hidden="true">◀</span> Prev</button>
-          <div role="tablist" aria-label="Stages · roles" className="camp-tabs" ref={tabs} onKeyDown={onTabsKey}>
+          <div role="tablist" aria-label="Stages · roles" className="camp-tabs" ref={tabs} onKeyDown={onTabsKey} style={{ "--tabs": roles.length } as React.CSSProperties}>
             {roles.map((r) => {
               const lit = !!playerClass && r.classes.includes(playerClass);
               const on = active === r.id;
@@ -131,7 +131,7 @@ export function Campaign() {
                     {r.current ? <span className="camp-tab-now">NOW</span> : null}
                   </span>
                   <span className="camp-tab-title">{r.title}</span>
-                  <span className="camp-tab-period">{r.period}</span>
+                  {r.period ? <span className="camp-tab-period">{r.period}</span> : null}
                   {lit && playerClass ? <span className="sr-only"> · played as {className(playerClass)}</span> : null}
                 </button>
               );

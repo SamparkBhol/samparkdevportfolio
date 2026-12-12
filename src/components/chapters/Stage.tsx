@@ -26,7 +26,7 @@ export function Stage({ role, fig, index, total, playerClass, pager }: {
       <header className={cn("stage-title paper ink-border hard-shadow", tone)}>
         <div className="stage-band">
           <span className="mono-label stage-tag">Stage {index + 1} of {total} · role</span>
-          <span className="mono-label stage-when">{role.period} · {role.location}</span>
+          <span className="mono-label stage-when">{[role.period, role.location].filter(Boolean).join(" · ")}</span>
         </div>
         {role.current ? (
           <span className="stage-now"><Hanko romaji="genshoku"><span lang="ja">現職</span> NOW</Hanko></span>
@@ -34,7 +34,13 @@ export function Stage({ role, fig, index, total, playerClass, pager }: {
         <div className="stage-body">
           <div className="stage-org-wrap">
             <h3 id={orgId} className="display stage-org">{role.org}</h3>
-            {role.orgNote ? <p className="stage-orgnote mono-label">{role.orgNote}</p> : null}
+            {role.orgNote || role.link ? (
+              <p className="stage-orgnote mono-label">
+                {role.orgNote}
+                {role.orgNote && role.link ? " · " : null}
+                {role.link ? <a href={role.link.href} target="_blank" rel="noopener">{role.link.label} ↗</a> : null}
+              </p>
+            ) : null}
           </div>
           <div className="stage-side">
             <p className="stage-role">{role.title}</p>

@@ -458,6 +458,91 @@ const GLYPHS: Record<FlowGlyph, Draw> = {
       <circle cx={94} cy={28} r={4.5} className="f-yellow ink2" />
     </g>
   ),
+
+  /* ---- Zorqa: a command, ground to orbit ---- */
+  approvers: () => (
+    <g>
+      {[24, 60, 96].map((x) => (
+        <g key={x}>
+          <path d={`M${x - 16} 114 V98 Q${x - 16} 82 ${x} 82 Q${x + 16} 82 ${x + 16} 98 V114 Z`} className="f-cel ink" />
+          <circle cx={x} cy={68} r={10} className="f-paper ink" />
+          <circle cx={x - 6} cy={38} r={6} className="f-yellow ink2" />
+          <path d={`M${x} 38 H${x + 14} M${x + 9} 38 V43 M${x + 13} 38 V42`} className="f-none ink2" />
+        </g>
+      ))}
+    </g>
+  ),
+  vault: ({ active }) => (
+    <g>
+      <rect x={22} y={104} width={14} height={10} className="f-ink" />
+      <rect x={84} y={104} width={14} height={10} className="f-ink" />
+      <rect x={12} y={10} width={96} height={96} rx={6} className="f-paper ink" />
+      <rect x={22} y={20} width={76} height={76} rx={4} className="f-cel ink" />
+      <rect x={8} y={32} width={8} height={14} className="f-ink" />
+      <rect x={8} y={70} width={8} height={14} className="f-ink" />
+      <circle cx={60} cy={58} r={18} className="f-paper ink" />
+      <path d="M60 40 V45 M78 58 H73 M60 76 V71 M42 58 H47" className="f-none ink2" />
+      <line x1={60} y1={58} x2={70} y2={48} className="ink" />
+      <circle cx={60} cy={58} r={4} className="f-ink" />
+      <circle cx={88} cy={30} r={5} className={cn(active ? "f-yellow" : "f-paper", "ink2")} />
+    </g>
+  ),
+  signing: () => (
+    <g>
+      <path d="M22 8 H82 L98 24 V104 H22 Z" className="f-paper ink" />
+      <path d="M82 8 V24 H98" className="f-none ink" />
+      {[30, 42, 54].map((y, i) => <line key={y} x1={32} y1={y} x2={[76, 88, 68][i]} y2={y} className="ink2" />)}
+      <circle cx={44} cy={88} r={17} className="f-shu ink" />
+      <line x1={36} y1={88} x2={52} y2={88} className="s-paper ink2" />
+      <circle cx={78} cy={92} r={17} className="f-cel ink" />
+      <rect x={72} y={86} width={12} height={12} className="f-paper ink2" />
+    </g>
+  ),
+  uplink: ({ active }) => (
+    <g>
+      <path d="M60 114 L68 96 H88 L96 114 Z" className="f-ink" />
+      <line x1={78} y1={96} x2={74} y2={74} className="ink" />
+      <path d="M96 26 Q92 84 30 88 Z" className="f-paper ink" />
+      <line x1={63} y1={57} x2={44} y2={40} className="ink2" />
+      <circle cx={42} cy={38} r={5} className="f-shu ink2" />
+      {active ? (
+        <g>
+          <path d="M26 38 A16 16 0 0 1 42 22" className="f-none s-yellow thick" />
+          <path d="M14 38 A28 28 0 0 1 42 10" className="f-none s-yellow thick" />
+        </g>
+      ) : null}
+    </g>
+  ),
+  satellite: ({ active }) => (
+    <g>
+      <path d="M6 110 Q60 88 114 110" className="f-none ink2" strokeDasharray="5 4" />
+      <line x1={60} y1={40} x2={60} y2={26} className="ink" />
+      <circle cx={60} cy={22} r={4} className="f-ink" />
+      <line x1={40} y1={58} x2={46} y2={58} className="ink" />
+      <line x1={74} y1={58} x2={80} y2={58} className="ink" />
+      <rect x={6} y={46} width={34} height={24} className="f-cel ink" />
+      <rect x={80} y={46} width={34} height={24} className="f-cel ink" />
+      <path d="M17 46 V70 M28 46 V70 M6 58 H40 M91 46 V70 M102 46 V70 M80 58 H114" className="f-none s-paper ink2" />
+      <rect x={46} y={40} width={28} height={36} className="f-paper ink" />
+      <rect x={51} y={52} width={18} height={15} rx={2} className="f-yellow ink2" />
+      {active
+        ? <path d="M55 59 L59 63 L66 55" className="f-none ink2" />
+        : <path d="M55 52 V48 A5 5 0 0 1 65 48 V52" className="f-none ink2" />}
+    </g>
+  ),
+  rotation: () => (
+    <g>
+      <path d="M19 49 A44 44 0 0 1 94 36" className="f-none ink" />
+      <polygon points="99,42 88,38 97,31" className="f-ink" />
+      <path d="M101 79 A44 44 0 0 1 26 92" className="f-none ink" />
+      <polygon points="21,86 32,90 23,97" className="f-ink" />
+      <rect x={52} y={60} width={36} height={8} className="f-yellow ink" />
+      <rect x={74} y={68} width={6} height={9} className="f-yellow ink2" />
+      <rect x={82} y={68} width={6} height={6} className="f-yellow ink2" />
+      <circle cx={42} cy={64} r={13} className="f-yellow ink" />
+      <circle cx={42} cy={64} r={4} className="f-paper ink2" />
+    </g>
+  ),
 };
 
 export function Glyph({ name, active, burst }: { name: FlowGlyph } & GlyphProps) {

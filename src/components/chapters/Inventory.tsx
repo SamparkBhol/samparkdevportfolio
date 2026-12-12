@@ -20,7 +20,7 @@ import "@/styles/inventory.css";
 
 const CHAPTER_ID = "inventory";
 
-type PlaceKind = "role" | "project" | "game";
+type PlaceKind = "role" | "project" | "game" | "quest";
 interface Place { id: string; name: string; kind: PlaceKind; href: string }
 interface Tile { key: string; groupId: string; group: string; slot: string; name: string; glyph: Glyph; places: Place[] }
 
@@ -28,6 +28,7 @@ const PLACES: Record<string, Place> = {};
 resume.roles.forEach((r) => { PLACES[r.id] = { id: r.id, name: r.org, kind: "role", href: "#campaign" }; });
 resume.projects.forEach((p) => { PLACES[p.id] = { id: p.id, name: p.name, kind: "project", href: "#boss" }; });
 resume.games.forEach((g) => { PLACES[g.id] = { id: g.id, name: g.name, kind: "game", href: "#arcade" }; });
+resume.sideQuests.forEach((q) => { PLACES[q.id] = { id: q.id, name: q.org, kind: "quest", href: "#quests" }; });
 
 const TILES: Tile[] = resume.skills.flatMap((g) => g.items.map((it) => ({
   key: `${g.id}:${it.name}`,
@@ -40,7 +41,7 @@ const TILES: Tile[] = resume.skills.flatMap((g) => g.items.map((it) => ({
 })));
 const BY_KEY = new Map(TILES.map((t) => [t.key, t]));
 
-const KIND_WORD: Record<PlaceKind, string> = { role: "Role", project: "Project", game: "Game" };
+const KIND_WORD: Record<PlaceKind, string> = { role: "Role", project: "Project", game: "Game", quest: "Quest" };
 
 function SearchGlyph() {
   return (

@@ -41,7 +41,7 @@ const ok = (...lines: string[]): CommandResult => ({ tone: "ok", lines });
 const col = (key: string, value: string, width = 12) => `${key.padEnd(width)}${value}`;
 
 /** A role, project or game id → its printed name (the inventory cites these as evidence). */
-const nameOf = (id: string) => roles.find((r) => r.id === id)?.org ?? projects.find((p) => p.id === id)?.name ?? games.find((g) => g.id === id)?.name ?? id;
+const nameOf = (id: string) => roles.find((r) => r.id === id)?.org ?? projects.find((p) => p.id === id)?.name ?? games.find((g) => g.id === id)?.name ?? sideQuests.find((q) => q.id === id)?.org ?? id;
 
 /** The contact card as text. The terminal boots into this, so the first screen is the useful one. */
 export const contactLines = (): string[] => [
@@ -114,7 +114,7 @@ export const COMMANDS: Command[] = [
         if (!r) return err(`no role called ${args.join(" ")} · try ${roleList()}`);
         return [
           `${r.org}${r.orgNote ? ` (${r.orgNote})` : ""} · ${r.title}`,
-          `${r.period} · ${r.location}`,
+          [r.period, r.location, r.link?.href].filter(Boolean).join(" · "),
           col("STACK", r.stack.join(", "), 7),
           "",
           ...r.panels.flatMap((p) => [`[${p.label.toUpperCase()}] ${p.text}`, ""]),
@@ -124,7 +124,7 @@ export const COMMANDS: Command[] = [
       return [
         ...roles.flatMap((r) => [
           `${r.org}${r.orgNote ? ` (${r.orgNote})` : ""} · ${r.title}${r.current ? " · current" : ""}`,
-          `  ${r.period} · ${r.location}`,
+          `  ${[r.period, r.location, r.link?.href].filter(Boolean).join(" · ")}`,
           `  ${r.flow.stamp}${r.flow.stampNote ? ` · ${r.flow.stampNote}` : ""}`,
         ]),
         `type experience <org> for its panels · ${roleList()}`,

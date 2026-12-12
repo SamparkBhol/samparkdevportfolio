@@ -24,7 +24,7 @@
 .camp-step:hover { background: var(--color-yellow); }
 .camp-step:active { background: var(--color-ink); color: var(--color-yellow); }
 .camp-step:focus-visible { outline: 3px solid var(--color-shu); outline-offset: -5px; }
-.camp-tabs { grid-area: tabs; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); min-width: 0; }
+.camp-tabs { grid-area: tabs; display: grid; grid-template-columns: repeat(var(--tabs, 5), minmax(0, 1fr)); min-width: 0; }
 .camp-tab { display: flex; flex-direction: column; justify-content: flex-start; gap: 2px; min-width: 0; min-height: 60px; padding: 9px 12px 10px; border: 0; border-left: 3px solid var(--color-ink); background: var(--color-paper); color: var(--color-ink); text-align: left; font: inherit; cursor: pointer; }
 .camp-tab:hover .camp-tab-top { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 2px; }
 .camp-tab:focus-visible { outline: 3px solid var(--color-shu); outline-offset: -5px; }
